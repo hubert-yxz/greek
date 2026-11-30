@@ -58,6 +58,7 @@ body.run #lstop{background:#1a1a1a!important;color:#9a9a9a!important;border:1px 
   <option value="5">Lektion 6: Essen und Trinken</option>
   <option value="6">Lektion 7: Einkaufen und Kleidung</option>
   <option value="7">Lektion 8: Familie, Körper, Gesundheit</option>
+  <option value="8">Lektion 9: Wetter, Natur, Tiere</option>
   <option value="all">Alle Lektionen gemischt</option>
 </select>
 <div class="tabs" role="tablist">
@@ -194,6 +195,21 @@ const LESSONS=[{w:[
 ["Έχω πυρετό","écho pyretó","Ich habe Fieber","écho piretó"],
 ["Πού είναι το φαρμακείο;","pou eínai to farmakeío","Wo ist die Apotheke?","pu íne to farmakío"],
 ["Καλή ανάρρωση","kalí anárrosi","Gute Besserung","kalí anárosi"]
+]},{w:[
+["Καιρός","kairós","Wetter","kerós"],["Βροχή","vrochí","Regen","wrochí"],["Χιόνι","chióni","Schnee","chjóni"],["Άνεμος","ánemos","Wind","ánemos"],
+["Σύννεφο","sýnnefo","Wolke","sínefo"],["Ζέστη","zésti","Hitze","zésti"],["Κρύο","krýo","Kälte / kalt","krío"],
+["Βουνό","vounó","Berg","wunó"],["Δάσος","dásos","Wald","dhásos"],["Ποτάμι","potámi","Fluss","potámi"],["Λίμνη","límni","See","límni"],["Δέντρο","déntro","Baum","dhéndro"],
+["Λουλούδι","louloúdi","Blume","lulúdhi"],["Ουρανός","ouranós","Himmel","uranós"],["Φεγγάρι","feggári","Mond","fengári"],["Αστέρι","astéri","Stern","astéri"],
+["Νησί","nisí","Insel","nisí"],["Άμμος","ámmos","Sand","ámos"],["Πέτρα","pétra","Stein","pétra"],
+["Γάτα","gáta","Katze","gháta"],["Σκύλος","skýlos","Hund","skílos"],["Πουλί","poulí","Vogel","pulí"],["Άλογο","álogo","Pferd","álogho"],
+["Ποδήλατο","podílato","Fahrrad","podhílato"],
+["Περπατάω","perpatáo","ich gehe zu Fuß","perpatáo"],["Κολυμπάω","kolympáo","ich schwimme","kolimbáo"],["Τρέχω","trécho","ich laufe","trécho"],["Ανεβαίνω","anevaíno","ich steige hinauf","anewéno"],["Ποδηλατώ","podilató","ich fahre Rad","podhilató"],
+["Τι καιρό κάνει;","ti kairó kánei","Wie ist das Wetter?","ti keró káni"],
+["Βρέχει","vréchei","Es regnet","wréchi"],
+["Έχει ήλιο","échei ílio","Die Sonne scheint","échi íljo"],
+["Κάνει κρύο","kánei krýo","Es ist kalt","káni krío"],
+["Κάνει ζέστη","kánei zésti","Es ist heiß","káni zésti"],
+["Φυσάει","fysáei","Es ist windig","fisái"]
 ]}];
 const ALL=LESSONS.flatMap(l=>l.w);let W=LESSONS[0].w;
 const $=s=>document.querySelector(s);
