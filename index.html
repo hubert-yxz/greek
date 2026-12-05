@@ -59,6 +59,7 @@ body.run #lstop{background:#1a1a1a!important;color:#9a9a9a!important;border:1px 
   <option value="6">Lektion 7: Einkaufen und Kleidung</option>
   <option value="7">Lektion 8: Familie, Körper, Gesundheit</option>
   <option value="8">Lektion 9: Wetter, Natur, Tiere</option>
+  <option value="9">Lektion 10: Orientierung und Reisen</option>
   <option value="all">Alle Lektionen gemischt</option>
 </select>
 <div class="tabs" role="tablist">
@@ -210,6 +211,21 @@ const LESSONS=[{w:[
 ["Κάνει κρύο","kánei krýo","Es ist kalt","káni krío"],
 ["Κάνει ζέστη","kánei zésti","Es ist heiß","káni zésti"],
 ["Φυσάει","fysáei","Es ist windig","fisái"]
+]},{w:[
+["Ταξί","taxí","Taxi","taksí"],["Πλοίο","ploío","Schiff","plío"],["Αυτοκίνητο","autokínito","Auto","aftokínito"],["Βενζίνη","venzíni","Benzin","wenzíni"],
+["Γωνία","gonía","Ecke","ghonía"],["Πλατεία","plateía","Platz","platía"],["Γέφυρα","géfyra","Brücke","jéfira"],["Εκκλησία","ekklisía","Kirche","eklisía"],
+["Μουσείο","mouseío","Museum","musío"],["Κάστρο","kástro","Burg","kástro"],["Χάρτης","chártis","Landkarte","chártis"],
+["Διαβατήριο","diavatírio","Reisepass","dhiawatírio"],["Βαλίτσα","valítsa","Koffer","walítsa"],["Κλειδί","kleidí","Schlüssel","klidhí"],["Κράτηση","krátisi","Reservierung","krátisi"],
+["Ταξίδι","taxídi","Reise","taksídhi"],["Ώρα","óra","Stunde / Uhr","óra"],["Πόρτα","pórta","Tür","pórta"],["Παράθυρο","paráthyro","Fenster","paráthiro"],
+["Ανοιχτό","anoichtó","offen","anichtó"],["Κλειστό","kleistó","geschlossen","klistó"],["Εδώ","edó","hier","edhó"],["Εκεί","ekeí","dort","ekí"],
+["Φτάνω","ftáno","ich komme an","ftáno"],["Φεύγω","févgo","ich fahre ab / gehe weg","féwgho"],["Μένω","méno","ich wohne / bleibe","méno"],
+["Κλείνω","kleíno","ich schließe","klíno"],["Ανοίγω","anoígo","ich öffne","anígho"],["Οδηγώ","odigó","ich fahre (Auto)","odhighó"],["Περιμένω","periméno","ich warte","periméno"],
+["Πώς πάω στο κέντρο;","pós páo sto kéntro","Wie komme ich ins Zentrum?","pos páo sto kéndro"],
+["Είναι μακριά;","eínai makriá","Ist es weit?","íne makriá"],
+["Ένα εισιτήριο για Αθήνα, παρακαλώ","éna eisitírio gia athína parakaló","Eine Fahrkarte nach Athen, bitte","éna isitírio ja athína parakaló"],
+["Έχετε δωμάτιο;","échete domátio","Haben Sie ein Zimmer?","échete dhomátio"],
+["Έχω κράτηση","écho krátisi","Ich habe eine Reservierung","écho krátisi"],
+["Πότε φεύγει το τρένο;","póte févgei to tréno","Wann fährt der Zug ab?","póte féwji to tréno"]
 ]}];
 const ALL=LESSONS.flatMap(l=>l.w);let W=LESSONS[0].w;
 const $=s=>document.querySelector(s);
