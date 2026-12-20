@@ -60,6 +60,7 @@ body.run #lstop{background:#1a1a1a!important;color:#9a9a9a!important;border:1px 
   <option value="7">Lektion 8: Familie, Körper, Gesundheit</option>
   <option value="8">Lektion 9: Wetter, Natur, Tiere</option>
   <option value="9">Lektion 10: Orientierung und Reisen</option>
+  <option value="10">Lektion 11: Zeit, Alltag und Zahlen bis 100</option>
   <option value="all">Alle Lektionen gemischt</option>
 </select>
 <div class="tabs" role="tablist">
@@ -226,6 +227,19 @@ const LESSONS=[{w:[
 ["Έχετε δωμάτιο;","échete domátio","Haben Sie ein Zimmer?","échete dhomátio"],
 ["Έχω κράτηση","écho krátisi","Ich habe eine Reservierung","écho krátisi"],
 ["Πότε φεύγει το τρένο;","póte févgei to tréno","Wann fährt der Zug ab?","póte féwji to tréno"]
+]},{w:[
+["Λεπτό","leptó","Minute","leptó"],["Μέρα","méra","Tag","méra"],["Εβδομάδα","evdomádha","Woche","ewdhomádha"],["Μήνας","mínas","Monat","mínas"],["Χρόνος","chrónos","Jahr","chrónos"],
+["Πρωί","proí","Morgen / vormittags","proí"],["Μεσημέρι","mesiméri","Mittag","mesiméri"],["Απόγευμα","apógevma","Nachmittag","apójewma"],["Βράδυ","vrádhi","Abend","wrádhi"],["Νύχτα","nýchta","Nacht","níchta"],
+["Τώρα","tóra","jetzt","tóra"],["Αργά","argá","spät","arghá"],["Νωρίς","norís","früh","norís"],["Πάντα","pánta","immer","pánda"],["Ποτέ","poté","nie","poté"],["Συχνά","sychná","oft","sichná"],
+["Μετά","metá","danach","metá"],["Πριν","prin","davor","prin"],
+["Έντεκα","énteka","elf","éndeka"],["Δώδεκα","dódeka","zwölf","dhódheka"],["Τριάντα","triánta","dreißig","triánda"],["Σαράντα","saránta","vierzig","saránda"],["Πενήντα","penínta","fünfzig","penínda"],["Εξήντα","exínta","sechzig","eksínda"],["Εβδομήντα","evdomínta","siebzig","ewdhomínda"],["Ογδόντα","ogdónta","achtzig","oghdhónda"],["Ενενήντα","enenínta","neunzig","enenínda"],
+["Δουλεύω","douleýo","ich arbeite","dhuléwo"],["Μαθαίνω","mathaíno","ich lerne","mathéno"],["Διαβάζω","diavázo","ich lese","dhiawázo"],["Γράφω","gráfo","ich schreibe","ghráfo"],
+["Τι ώρα είναι;","ti óra eínai","Wie spät ist es?","ti óra íne"],
+["Σε λίγο","se lígo","Gleich / in Kürze","se lígho"],
+["Τα λέμε αύριο","ta léme ávrio","Bis morgen","ta léme áwrio"],
+["Καλή νύχτα","kalí nýchta","Gute Nacht","kalí níchta"],
+["Δουλεύω κάθε μέρα","douleýo káthe méra","Ich arbeite jeden Tag","dhuléwo káthe méra"],
+["Μαθαίνω ελληνικά","mathaíno elliniká","Ich lerne Griechisch","mathéno eliniká"]
 ]}];
 const ALL=LESSONS.flatMap(l=>l.w);let W=LESSONS[0].w;
 const $=s=>document.querySelector(s);
