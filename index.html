@@ -314,7 +314,7 @@ function start(){
 }
 function ask(){
   answered=false;const w=qs[qi];isRepeat=seen.has(w);seen.add(w);asked.add(w);if(isRepeat)reps++;rk=isRepeat?(rc.get(w)||0)+1:0;
-  $('#prog').textContent=`Frage ${qi+1} von ${qs.length} · Gleich richtig: ${score}`;
+  $('#prog').textContent=`Frage ${qi+1} von ${qs.length}`;
   const box=$('#qbox');
   const badge=isRepeat?`<div style="display:inline-block;background:var(--acc2);color:var(--acc);border-radius:20px;padding:3px 12px;font-size:.85rem;font-weight:600;margin-bottom:10px">Wiederholung ${rk} von 3</div><br>`:'';
   box.innerHTML=badge+(mode==='hear'
@@ -348,7 +348,7 @@ function scheduleRepeats(w){
   }
 }
 function updNav(){
-  $('#prog').textContent=`Frage ${qi+1} von ${qs.length} · Gleich richtig: ${score}`;
+  $('#prog').textContent=`Frage ${qi+1} von ${qs.length}`;
   $('#next').textContent=qi+1<qs.length?'Weiter':'Ergebnis';$('#next').hidden=false;
 }
 function pick(b,right,w){
@@ -361,6 +361,11 @@ function pick(b,right,w){
     if(mode==='hear'?x.textContent===w[2]:x.textContent.startsWith(w[0]))x.classList.add('ok');});
   if(mode==='read')say(w[0]);
   $('#qbox').insertAdjacentHTML('beforeend',`<div class="gr" style="margin-top:10px">${w[0]}</div><div class="tr">Aussprache: ${w[3]} · ${w[2]}</div>`);
+  const hb=document.createElement('button');
+  hb.textContent='🔊 Nochmal anhören';
+  hb.style.cssText='margin-top:12px;margin-right:8px;padding:9px 14px;border:1px solid var(--acc);background:#fff;color:var(--acc);border-radius:10px;font-weight:600;font-size:.9rem';
+  hb.onclick=()=>say(w[0]);
+  $('#qbox').appendChild(hb);
   const rb=document.createElement('button');
   rb.style.cssText='margin-top:12px;padding:9px 14px;border:1px solid var(--acc);background:var(--acc2);color:var(--acc);border-radius:10px;font-weight:600;font-size:.9rem';
   if(right){
@@ -373,12 +378,7 @@ function pick(b,right,w){
 $('#next').onclick=()=>{qi++;if(qi<qs.length&&qs[qi]===qs[qi-1]){const j=qs.findIndex((x,k)=>k>qi&&x!==qs[qi]);if(j>0)[qs[qi],qs[j]]=[qs[j],qs[qi]];}if(qi<qs.length)ask();else finish();};
 function finish(){
   $('#play').hidden=true;$('#end').hidden=false;
-  const wrongW=[...miss.keys()],errs=[...miss.values()].reduce((a,b)=>a+b,0);
-  $('#score').textContent=`${asked.size} von ${total} Wörtern abgefragt`;
-  let h=`<b>Gleich beim ersten Mal richtig:</b> ${score} von ${total}<br><b>Falsche Antworten insgesamt:</b> ${errs}<br><b>Wiederholungsfragen:</b> ${reps}`;
-  if(wrongW.length){h+=`<br><br><b>Diese Wörter solltest du nochmal anschauen:</b><div style="text-align:left;margin-top:6px">`+wrongW.map(w=>`<div style="padding:6px 0;border-top:1px solid #ddd">${w[0]} <span style="color:#666">(${w[3]})</span> – ${w[2]} <span style="color:#a33">· ${miss.get(w)}× falsch</span></div>`).join('')+`</div>`;}
-  else h+=`<br><br>Kein Wort falsch. Sehr gut!`;
-  $('#msg').innerHTML=h;
+  $('#score').textContent='Fertig';$('#msg').textContent='';
 }
 $('#start').onclick=start;
 $('#again').onclick=()=>{$('#end').hidden=true;$('#setup').hidden=false;refresh();};
