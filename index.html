@@ -304,16 +304,16 @@ function tab(n){
 }
 $('#t1').onclick=()=>tab(1);$('#t2').onclick=()=>tab(2);$('#t3').onclick=()=>tab(3);
 
-let mode='hear',qs=[],qi=0,score=0,answered=false,total=0,seen=new Set(),isRepeat=false,rc=new Map(),usedWrong=new Map(),rk=0;
+let mode='hear',qs=[],qi=0,score=0,answered=false,total=0,seen=new Set(),isRepeat=false,rc=new Map(),usedWrong=new Map(),rk=0,miss=new Map(),asked=new Set(),reps=0;
 $('#modeSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;
   document.querySelectorAll('#modeSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 function start(){
-  qs=shuffle(W);total=qs.length;seen=new Set();rc=new Map();usedWrong=new Map();qi=0;score=0;
+  qs=shuffle(W);total=qs.length;seen=new Set();rc=new Map();usedWrong=new Map();miss=new Map();asked=new Set();reps=0;qi=0;score=0;
   $('#setup').hidden=true;$('#end').hidden=true;$('#play').hidden=false;ask();
 }
 function ask(){
-  answered=false;const w=qs[qi];isRepeat=seen.has(w);seen.add(w);rk=isRepeat?(rc.get(w)||0)+1:0;
+  answered=false;const w=qs[qi];isRepeat=seen.has(w);seen.add(w);asked.add(w);if(isRepeat)reps++;rk=isRepeat?(rc.get(w)||0)+1:0;
   $('#prog').textContent=`Frage ${qi+1} von ${qs.length} · Gleich richtig: ${score}`;
   const box=$('#qbox');
   const badge=isRepeat?`<div style="display:inline-block;background:var(--acc2);color:var(--acc);border-radius:20px;padding:3px 12px;font-size:.85rem;font-weight:600;margin-bottom:10px">Wiederholung ${rk} von 3</div><br>`:'';
@@ -340,8 +340,12 @@ function ask(){
 function scheduleRepeats(w){
   rc.set(w,0);
   for(let i=qs.length-1;i>qi;i--)if(qs[i]===w)qs.splice(i,1);
-  let pos=qi;
-  for(let n=0;n<3;n++){pos+=3+Math.floor(Math.random()*5);qs.splice(Math.min(pos,qs.length),0,w);}
+  let pos=qi,gaps=[2+Math.floor(Math.random()*2),3+Math.floor(Math.random()*3),4+Math.floor(Math.random()*4)];
+  for(const g of gaps){
+    pos+=g;let p=Math.min(pos,qs.length);
+    while(p<qs.length&&(qs[p-1]===w||qs[p]===w))p++;
+    qs.splice(p,0,w);pos=p;
+  }
 }
 function updNav(){
   $('#prog').textContent=`Frage ${qi+1} von ${qs.length} · Gleich richtig: ${score}`;
@@ -351,7 +355,7 @@ function pick(b,right,w){
   if(answered)return;answered=true;
   if(right){b.classList.add('ok');if(!isRepeat)score++;else rc.set(w,rk);}
   else{
-    if(b)b.classList.add('bad');scheduleRepeats(w);
+    if(b)b.classList.add('bad');miss.set(w,(miss.get(w)||0)+1);scheduleRepeats(w);
   }
   document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;
     if(mode==='hear'?x.textContent===w[2]:x.textContent.startsWith(w[0]))x.classList.add('ok');});
@@ -366,11 +370,15 @@ function pick(b,right,w){
   if(right)$('#qbox').appendChild(rb);
   updNav();
 }
-$('#next').onclick=()=>{qi++;if(qi<qs.length)ask();else finish();};
+$('#next').onclick=()=>{qi++;if(qi<qs.length&&qs[qi]===qs[qi-1]){const j=qs.findIndex((x,k)=>k>qi&&x!==qs[qi]);if(j>0)[qs[qi],qs[j]]=[qs[j],qs[qi]];}if(qi<qs.length)ask();else finish();};
 function finish(){
   $('#play').hidden=true;$('#end').hidden=false;
-  $('#score').textContent=`${score} / ${total}`;
-  $('#msg').textContent=(score/total>=.9?'Ausgezeichnet, fast alles gleich beim ersten Mal.':score/total>=.6?'Gut gemacht.':'Das war eine harte Runde, aber jede falsche Vokabel hast du dreimal richtig wiederholt.')+' Die Zahl zeigt, wie viele Wörter gleich beim ersten Mal saßen.';
+  const wrongW=[...miss.keys()],errs=[...miss.values()].reduce((a,b)=>a+b,0);
+  $('#score').textContent=`${asked.size} von ${total} Wörtern abgefragt`;
+  let h=`<b>Gleich beim ersten Mal richtig:</b> ${score} von ${total}<br><b>Falsche Antworten insgesamt:</b> ${errs}<br><b>Wiederholungsfragen:</b> ${reps}`;
+  if(wrongW.length){h+=`<br><br><b>Diese Wörter solltest du nochmal anschauen:</b><div style="text-align:left;margin-top:6px">`+wrongW.map(w=>`<div style="padding:6px 0;border-top:1px solid #ddd">${w[0]} <span style="color:#666">(${w[3]})</span> – ${w[2]} <span style="color:#a33">· ${miss.get(w)}× falsch</span></div>`).join('')+`</div>`;}
+  else h+=`<br><br>Kein Wort falsch. Sehr gut!`;
+  $('#msg').innerHTML=h;
 }
 $('#start').onclick=start;
 $('#again').onclick=()=>{$('#end').hidden=true;$('#setup').hidden=false;refresh();};
