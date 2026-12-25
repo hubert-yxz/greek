@@ -260,8 +260,8 @@ const ALL=LESSONS.flatMap(l=>l.w);let W=LESSONS[0].w;
 const $=s=>document.querySelector(s);
 function setW(){const v=$('#lesson').value;W=v==='all'?ALL:LESSONS[+v].w;}
 function refresh(){setW();renderLearn();updStart();}
-$('#goal').textContent=ALL.length+' von 500 Wörtern verfügbar';
-$('#goalbar').style.width=Math.min(100,ALL.length/5)+'%';
+$('#goal').textContent=ALL.length+' von 1000 Wörtern verfügbar';
+$('#goalbar').style.width=Math.min(100,ALL.length/10)+'%';
 let voice=null;
 let chosenURI=null,rate=1,deVoice=null;
 function pickVoice(){
