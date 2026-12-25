@@ -61,6 +61,7 @@ body.run #lstop{background:#1a1a1a!important;color:#9a9a9a!important;border:1px 
   <option value="8">Lektion 9: Wetter, Natur, Tiere</option>
   <option value="9">Lektion 10: Orientierung und Reisen</option>
   <option value="10">Lektion 11: Zeit, Alltag und Zahlen bis 100</option>
+  <option value="11">Lektion 12: Haus und Wohnung</option>
   <option value="all">Alle Lektionen gemischt</option>
 </select>
 <div class="tabs" role="tablist">
@@ -240,6 +241,20 @@ const LESSONS=[{w:[
 ["Ακόμα","akóma","noch / noch immer","akóma"],
 ["Δουλεύω κάθε μέρα","douleýo káthe méra","Ich arbeite jeden Tag","dhuléwo káthe méra"],
 ["Μαθαίνω ελληνικά","mathaíno elliniká","Ich lerne Griechisch","mathéno eliniká"]
+]},{w:[
+["Διαμέρισμα","diamérisma","Wohnung","dhiamérisma"],["Κουζίνα","kouzína","Küche","kuzína"],["Μπάνιο","mpánio","Bad","bánio"],["Υπνοδωμάτιο","ypnodomátio","Schlafzimmer","ipnodhomátio"],["Σαλόνι","salóni","Wohnzimmer","salóni"],["Κήπος","kípos","Garten","kípos"],["Μπαλκόνι","mpalkóni","Balkon","balkóni"],["Σκάλα","skála","Treppe","skála"],["Τοίχος","toíchos","Wand","tíchos"],
+["Κρεβάτι","kreváti","Bett","krewáti"],["Καρέκλα","karékla","Stuhl","karékla"],["Καναπές","kanapés","Sofa","kanapés"],["Ντουλάπα","ntoulápa","Schrank","dulápa"],["Λάμπα","lámpa","Lampe","lámba"],["Φως","fos","Licht","fos"],
+["Ψυγείο","psygeío","Kühlschrank","psijío"],["Φούρνος","foúrnos","Ofen","fúrnos"],["Πιάτο","piáto","Teller","piáto"],["Μαχαίρι","machaíri","Messer","machéri"],["Πιρούνι","piroúni","Gabel","pirúni"],["Κουτάλι","koutáli","Löffel","kutáli"],
+["Σαπούνι","sapoúni","Seife","sapúni"],["Πετσέτα","petséta","Handtuch","petséta"],["Καθρέφτης","kathréftis","Spiegel","kathréftis"],["Σκούπα","skoúpa","Besen","skúpa"],
+["Γείτονας","geítonas","Nachbar","jítonas"],["Ενοίκιο","enoíkio","Miete","eníkio"],
+["Καθαρό","katharó","sauber","katharó"],["Βρώμικο","vrómiko","schmutzig","wrómiko"],["Καινούργιο","kainoúrgio","neu","kenúrjo"],["Παλιό","palió","alt","palió"],["Ζεστό","zestó","warm","zestó"],
+["Μαγειρεύω","mageireýo","ich koche","majiréwo"],["Καθαρίζω","katharízo","ich putze","katharízo"],["Πλένω","pléno","ich wasche","pléno"],["Ανάβω","anávo","ich schalte an","anáwo"],["Σβήνω","svíno","ich schalte aus","zwíno"],
+["Μένω σε διαμέρισμα","méno se diamérisma","Ich wohne in einer Wohnung","méno se dhiamérisma"],
+["Πού είναι το μπάνιο;","poú eínai to mpánio","Wo ist das Bad?","pu íne to bánio"],
+["Έχει ζεστό νερό;","échei zestó neró","Gibt es heißes Wasser?","échi zestó neró"],
+["Σβήνω το φως","svíno to fos","Ich mache das Licht aus","zwíno to fos"],
+["Η κουζίνα είναι καθαρή","i kouzína eínai katharí","Die Küche ist sauber","i kuzína íne katharí"],
+["Καλώς ήρθατε στο σπίτι μου","kalós írthate sto spíti mou","Willkommen in meinem Zuhause","kalós írthate sto spíti mu"]
 ]}];
 const ALL=LESSONS.flatMap(l=>l.w);let W=LESSONS[0].w;
 const $=s=>document.querySelector(s);
